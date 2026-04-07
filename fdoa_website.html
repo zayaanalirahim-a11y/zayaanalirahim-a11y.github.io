@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FDOA — Future Dentists of America | Clements High School</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #132040;
+    --cream: #f5f0e8;
+    --cream-dark: #ede6d6;
+    --gold: #c9a84c;
+    --gold-light: #e8c96a;
+    --white: #ffffff;
+    --text-muted: #8a8a8a;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(10,22,40,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--gold); letter-spacing: 0.05em; }
+  .nav-sub { font-size: 0.7rem; color: var(--cream); opacity: 0.6; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 2px; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { color: var(--cream); opacity: 0.75; text-decoration: none; font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; transition: opacity 0.2s, color 0.2s; }
+  .nav-links a:hover { opacity: 1; color: var(--gold); }
+  .nav-cta { background: var(--gold); color: var(--navy); padding: 0.5rem 1.25rem; border-radius: 2px; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; transition: background 0.2s; }
+  .nav-cta:hover { background: var(--gold-light); opacity: 1; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 8rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(201,168,76,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after { content: ''; display: block; width: 40px; height: 1px; background: var(--gold); opacity: 0.5; }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 900;
+    line-height: 1.0;
+    color: var(--cream);
+    margin-bottom: 0.3rem;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero-subtitle {
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    color: var(--cream); opacity: 0.6;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+  .hero-desc {
+    max-width: 500px;
+    font-size: 1rem; line-height: 1.8;
+    color: var(--cream); opacity: 0.7;
+    margin-bottom: 3rem;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+  .btn-primary {
+    background: var(--gold); color: var(--navy);
+    padding: 0.9rem 2.5rem; border-radius: 2px;
+    font-weight: 500; font-size: 0.9rem;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    text-decoration: none; transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline {
+    border: 1px solid rgba(201,168,76,0.4); color: var(--cream);
+    padding: 0.9rem 2.5rem; border-radius: 2px;
+    font-size: 0.9rem; letter-spacing: 0.08em; text-transform: uppercase;
+    text-decoration: none; transition: border-color 0.2s, transform 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    color: var(--cream); opacity: 0.35; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  .scroll-line { width: 1px; height: 50px; background: var(--cream); opacity: 0.3; animation: scrollPulse 2s ease-in-out infinite; }
+  @keyframes scrollPulse { 0%,100%{opacity:0.15} 50%{opacity:0.5} }
+
+  /* DIVIDER */
+  .gold-divider { height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 0 4rem; opacity: 0.3; }
+
+  /* SECTIONS */
+  section { padding: 6rem 4rem; }
+  .section-label { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; color: var(--cream); margin-bottom: 1.5rem; line-height: 1.2; }
+  .section-body { font-size: 1rem; line-height: 1.85; color: var(--cream); opacity: 0.65; max-width: 580px; }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3rem; }
+  .stat-card { border: 1px solid rgba(201,168,76,0.2); border-radius: 4px; padding: 1.5rem; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--gold); font-weight: 700; }
+  .stat-label { font-size: 0.8rem; color: var(--cream); opacity: 0.55; letter-spacing: 0.06em; margin-top: 4px; }
+  .about-visual {
+    aspect-ratio: 4/5;
+    background: var(--navy-mid);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 4px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 1rem; padding: 2rem; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .about-visual::before {
+    content: '';
+    position: absolute; top: -40%; left: -40%; width: 180%; height: 180%;
+    background: radial-gradient(circle at 50% 50%, rgba(201,168,76,0.06) 0%, transparent 60%);
+  }
+  .tooth-icon { font-size: 4rem; opacity: 0.15; }
+  .about-visual-text { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--gold); opacity: 0.6; line-height: 1.4; }
+
+  /* OFFICERS */
+  .officers-section { background: var(--navy-mid); }
+  .officers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .officer-card {
+    border: 1px solid rgba(201,168,76,0.15); border-radius: 4px;
+    padding: 2rem 1.5rem;
+    background: rgba(255,255,255,0.02);
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .officer-card:hover { border-color: rgba(201,168,76,0.4); transform: translateY(-4px); }
+  .officer-count { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); opacity: 0.6; margin-bottom: 0.5rem; }
+  .officer-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--cream); margin-bottom: 0.75rem; }
+  .officer-desc { font-size: 0.88rem; line-height: 1.7; color: var(--cream); opacity: 0.55; }
+
+  /* APPLICATION */
+  .application-section { }
+  .app-layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: 5rem; align-items: start; }
+  .steps-list { margin-top: 2rem; display: flex; flex-direction: column; gap: 0; }
+  .step-item { display: flex; gap: 1.5rem; padding: 1.5rem 0; border-bottom: 1px solid rgba(201,168,76,0.1); }
+  .step-item:last-child { border-bottom: none; }
+  .step-n { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--gold); opacity: 0.3; font-weight: 700; flex-shrink: 0; width: 2rem; text-align: right; }
+  .step-content-title { font-size: 0.9rem; font-weight: 500; color: var(--cream); margin-bottom: 4px; }
+  .step-content-desc { font-size: 0.85rem; line-height: 1.65; color: var(--cream); opacity: 0.55; }
+  .app-form-card {
+    background: var(--navy-mid);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 4px; padding: 2.5rem;
+  }
+  .app-form-card h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--cream); margin-bottom: 1.75rem; }
+  .form-group { margin-bottom: 1.25rem; }
+  .form-group label { display: block; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cream); opacity: 0.5; margin-bottom: 0.5rem; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.15); border-radius: 2px;
+    color: var(--cream); font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    padding: 0.75rem 1rem; outline: none; transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: rgba(201,168,76,0.5); }
+  .form-group select { appearance: none; cursor: pointer; }
+  .form-group select option { background: var(--navy-mid); color: var(--cream); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-submit {
+    width: 100%; background: var(--gold); color: var(--navy);
+    border: none; padding: 0.9rem; border-radius: 2px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    transition: background 0.2s;
+  }
+  .form-submit:hover { background: var(--gold-light); }
+
+  /* ACTIVITIES */
+  .activities-section { background: var(--navy-mid); }
+  .activities-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .activity-card {
+    padding: 2rem 1.5rem;
+    border: 1px solid rgba(201,168,76,0.12); border-radius: 4px;
+    background: rgba(10,22,40,0.6);
+    transition: border-color 0.3s;
+  }
+  .activity-card:hover { border-color: rgba(201,168,76,0.35); }
+  .activity-icon { font-size: 1.5rem; margin-bottom: 1rem; opacity: 0.7; }
+  .activity-name { font-size: 0.95rem; font-weight: 500; color: var(--cream); margin-bottom: 0.5rem; }
+  .activity-desc { font-size: 0.83rem; line-height: 1.6; color: var(--cream); opacity: 0.5; }
+
+  /* FOOTER */
+  footer {
+    padding: 3rem 4rem;
+    border-top: 1px solid rgba(201,168,76,0.12);
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--gold); }
+  .footer-text { font-size: 0.8rem; color: var(--cream); opacity: 0.35; }
+
+  /* ANIMATIONS */
+  .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .about-grid, .app-layout { grid-template-columns: 1fr; gap: 3rem; }
+    .about-visual { display: none; }
+    footer { padding: 2rem 1.5rem; flex-direction: column; }
+    .gold-divider { margin: 0 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div>
+    <div class="nav-logo">FDOA</div>
+    <div class="nav-sub">Clements High School</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#founders">Founders</a></li>
+    <li><a href="#officers">Officers</a></li>
+    <li><a href="#activities">Activities</a></li>
+    <li><a href="#partners">Our Partner</a></li>
+    <li><a href="#apply">Apply</a></li>
+  </ul>
+  <a href="YOUR_GOOGLE_FORM_LINK_HERE" target="_blank" class="nav-cta">Join Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Clements High School · Sugar Land, TX</div>
+  <h1>Future<br><span>Dentists</span><br>of America</h1>
+  <p class="hero-subtitle">Est. 2025 · CHS Chapter</p>
+  <p class="hero-desc">Where tomorrow's dental professionals get their start — through education, mentorship, and community.</p>
+  <div class="hero-btns">
+    <a href="YOUR_GOOGLE_FORM_LINK_HERE" target="_blank" class="btn-primary">Apply for membership</a>
+    <a href="#about" class="btn-outline">Learn more</a>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid fade-up">
+    <div>
+      <p class="section-label">Who we are</p>
+      <h2 class="section-title">Built for students passionate about dental medicine</h2>
+      <p class="section-body">FDOA at Clements High School connects students with real-world opportunities in dentistry and orthodontics — from office shadowing to guest speakers to community service. Whether you're certain about dental school or just curious, there's a place for you here.</p>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-num">9–12</div>
+          <div class="stat-label">All grades welcome</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">2×</div>
+          <div class="stat-label">Monthly meetings</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">7</div>
+          <div class="stat-label">Officer positions</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">0</div>
+          <div class="stat-label">Experience required</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-visual">
+      <div style="font-size:5rem;opacity:0.12;">🦷</div>
+      <div class="about-visual-text">"Empowering the next generation of dental professionals"</div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- FOUNDERS -->
+<section id="founders">
+  <div class="fade-up" style="text-align:center; max-width:600px; margin:0 auto 3.5rem;">
+    <p class="section-label">The beginning</p>
+    <h2 class="section-title" style="margin-bottom:0.75rem;">Our founders</h2>
+    <p class="section-body" style="margin:0 auto;">FDOA at Clements High School was founded by two students with a shared passion for dentistry and a vision to build something bigger.</p>
+  </div>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:2rem; max-width:700px; margin:0 auto;" class="fade-up">
+    <div style="background:var(--navy-mid); border:1px solid rgba(201,168,76,0.2); border-radius:4px; padding:2.5rem 2rem; text-align:center;">
+      <div style="width:72px; height:72px; border-radius:50%; background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.3); display:flex; align-items:center; justify-content:center; margin:0 auto 1.25rem; font-family:'Playfair Display',serif; font-size:1.5rem; color:var(--gold);">JM</div>
+      <div style="font-family:'Playfair Display',serif; font-size:1.4rem; color:var(--cream); margin-bottom:0.4rem;">Joseph Mani</div>
+      <div style="font-size:0.75rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); opacity:0.7; margin-bottom:1rem;">Founder & President</div>
+      <div style="width:40px; height:1px; background:rgba(201,168,76,0.3); margin:0 auto;"></div>
+    </div>
+    <div style="background:var(--navy-mid); border:1px solid rgba(201,168,76,0.2); border-radius:4px; padding:2.5rem 2rem; text-align:center;">
+      <div style="width:72px; height:72px; border-radius:50%; background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.3); display:flex; align-items:center; justify-content:center; margin:0 auto 1.25rem; font-family:'Playfair Display',serif; font-size:1.5rem; color:var(--gold);">ZA</div>
+      <div style="font-family:'Playfair Display',serif; font-size:1.4rem; color:var(--cream); margin-bottom:0.4rem;">Zayaan Ali</div>
+      <div style="font-size:0.75rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); opacity:0.7; margin-bottom:1rem;">Founder & President</div>
+      <div style="width:40px; height:1px; background:rgba(201,168,76,0.3); margin:0 auto;"></div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- OFFICERS -->
+<section id="officers" class="officers-section">
+  <div class="fade-up">
+    <p class="section-label">Leadership</p>
+    <h2 class="section-title">Officer positions</h2>
+    <p class="section-body">Each role is filled by two students, sharing responsibilities and keeping the club strong all year.</p>
+  </div>
+  <div class="officers-grid fade-up">
+
+    <div class="officer-card">
+      <div class="officer-count">×2 positions</div>
+      <div class="officer-title">Vice President</div>
+      <div class="officer-desc">Assist presidents, coordinate events and guest speakers, and step in when presidents are unavailable.</div>
+      <div style="margin-top:1rem; padding-top:1rem; border-top:1px solid rgba(201,168,76,0.15); font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; color:#c9a84c; opacity:0.7;">Available</div>
+    </div>
+    <div class="officer-card">
+      <div class="officer-count">×1 position</div>
+      <div class="officer-title">Secretary</div>
+      <div class="officer-desc">Take meeting notes, track attendance, manage the member roster, and handle club communications.</div>
+      <div style="margin-top:1rem; padding-top:1rem; border-top:1px solid rgba(201,168,76,0.15); font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; color:#c9a84c; opacity:0.7;">Available</div>
+    </div>
+    <div class="officer-card">
+      <div class="officer-count">×1 position</div>
+      <div class="officer-title">Treasurer</div>
+      <div class="officer-desc">Manage club funds, collect dues if applicable, and track spending for events and supplies.</div>
+      <div style="margin-top:1rem; padding-top:1rem; border-top:1px solid rgba(201,168,76,0.15); font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; color:#c9a84c; opacity:0.7;">Available</div>
+    </div>
+    <div class="officer-card">
+      <div class="officer-count">×1 position</div>
+      <div class="officer-title">Social Media Manager</div>
+      <div class="officer-desc">Run the club Instagram, design flyers and graphics, and handle all school announcements and digital outreach.</div>
+      <div style="margin-top:1rem; padding-top:1rem; border-top:1px solid rgba(201,168,76,0.15); font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; color:#c9a84c; opacity:0.7;">Available</div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ACTIVITIES -->
+<section id="activities" class="activities-section">
+  <div class="fade-up">
+    <p class="section-label">What we do</p>
+    <h2 class="section-title">Activities & events</h2>
+  </div>
+  <div class="activities-grid fade-up">
+    <div class="activity-card">
+      <div class="activity-icon">🎤</div>
+      <div class="activity-name">Guest speakers</div>
+      <div class="activity-desc">Local orthodontists, dentists, and dental school students share their journeys and answer your questions.</div>
+    </div>
+    <div class="activity-card">
+      <div class="activity-icon">🏥</div>
+      <div class="activity-name">Office shadowing</div>
+      <div class="activity-desc">Visit local dental and orthodontic practices to see the profession up close and build your experience.</div>
+    </div>
+    <div class="activity-card">
+      <div class="activity-icon">🤲</div>
+      <div class="activity-name">Oral health drives</div>
+      <div class="activity-desc">Donate dental supplies to local shelters and Title I elementary schools in the Sugar Land area.</div>
+    </div>
+
+    <div class="activity-card">
+      <div class="activity-icon">🎓</div>
+      <div class="activity-name">College prep workshops</div>
+      <div class="activity-desc">Dental school admissions, DAT prep tips, and personal statement guidance for juniors and seniors.</div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- PARTNER -->
+<section id="partners">
+  <div class="fade-up" style="text-align:center; max-width:600px; margin:0 auto 3.5rem;">
+    <p class="section-label">Club partner</p>
+    <h2 class="section-title">Sugarland Family Orthodontics</h2>
+    <p class="section-body" style="margin:0 auto;">Our official clinic partner — providing FDOA members with shadowing opportunities, mentorship, and a real look inside orthodontic practice.</p>
+  </div>
+
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:2rem; max-width:900px; margin:0 auto;" class="fade-up">
+
+    <div style="background:var(--navy-mid); border:1px solid rgba(201,168,76,0.2); border-radius:4px; padding:2.5rem 2rem;">
+      <p style="font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); margin-bottom:1rem;">About the clinic</p>
+      <h3 style="font-family:'Playfair Display',serif; font-size:1.3rem; color:var(--cream); margin-bottom:1rem; line-height:1.3;">Sugarland Family Orthodontics</h3>
+      <p style="font-size:0.88rem; line-height:1.8; color:var(--cream); opacity:0.6;">A trusted orthodontic practice serving the Sugar Land community, dedicated to giving every patient their best possible smile. The clinic is proud to support the next generation of dental professionals through their partnership with FDOA at Clements High School.</p>
+    </div>
+
+    <div style="background:var(--navy-mid); border:1px solid rgba(201,168,76,0.2); border-radius:4px; padding:2.5rem 2rem;">
+      <p style="font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); margin-bottom:1.25rem;">Meet the doctor</p>
+      <div style="display:flex; align-items:center; gap:1rem; margin-bottom:1.25rem;">
+        <div style="width:56px; height:56px; border-radius:50%; background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.3); display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--gold); flex-shrink:0;">DL</div>
+        <div>
+          <div style="font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--cream);">Dr. Lee</div>
+          <div style="font-size:0.75rem; color:var(--gold); opacity:0.7; letter-spacing:0.08em;">Orthodontist</div>
+        </div>
+      </div>
+      <p style="font-size:0.85rem; line-height:1.8; color:var(--cream); opacity:0.6; margin-bottom:1rem;">Originally from San Diego, CA, Dr. Lee earned his undergraduate degree from UC Berkeley and his dental degree from the University of Southern California. He completed his orthodontic training at the University of Texas Health Science Center at San Antonio — one of the top programs in the country.</p>
+      <p style="font-size:0.85rem; line-height:1.8; color:var(--cream); opacity:0.6; margin-bottom:1.25rem;">An active member of the American Association of Orthodontists, the Southwest Society of Orthodontics, and the Texas Orthodontic Study Club, Dr. Lee also volunteers at local health fairs and supports the Global Health Outreach organization. Outside the office, he enjoys tennis, music, outdoor sports, and time with family and friends.</p>
+      <div style="border-top:1px solid rgba(201,168,76,0.12); padding-top:1rem;">
+        <p style="font-size:0.78rem; color:var(--cream); opacity:0.4; font-style:italic;">"My goal is to give every patient their best possible smile and answer any questions they may have about their orthodontic treatment."</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- APPLICATION -->
+<section id="apply">
+  <div class="app-layout">
+    <div class="fade-up">
+      <p class="section-label">Get involved</p>
+      <h2 class="section-title">Apply to join or become an officer</h2>
+      <p class="section-body">General membership is open to all Clements students in grades 9–12. Officer applications require a short written statement and brief interview.</p>
+      <div class="steps-list">
+        <div class="step-item">
+          <div class="step-n">1</div>
+          <div>
+            <div class="step-content-title">Fill out the interest form</div>
+            <div class="step-content-desc">Submit your name, grade, and whether you're interested in general membership or an officer role.</div>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-n">2</div>
+          <div>
+            <div class="step-content-title">Officer applicants — write a short statement</div>
+            <div class="step-content-desc">150–200 words on why you want the role and what you'd bring to FDOA.</div>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-n">3</div>
+          <div>
+            <div class="step-content-title">Brief interview (officers only)</div>
+            <div class="step-content-desc">A 5–10 minute conversation with the faculty advisor and founding members.</div>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-n">4</div>
+          <div>
+            <div class="step-content-title">Results announced within one week</div>
+            <div class="step-content-desc">All applicants are notified. Selected officers sign a year-long commitment form.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="app-form-card fade-up" style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; min-height:320px; gap:1.5rem;">
+      <div style="width:64px; height:64px; border-radius:50%; background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.25); display:flex; align-items:center; justify-content:center;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      </div>
+      <div>
+        <div style="font-family:'Playfair Display',serif; font-size:1.4rem; color:var(--cream); margin-bottom:0.5rem;">Ready to join?</div>
+        <div style="font-size:0.9rem; color:var(--cream); opacity:0.55; line-height:1.7; max-width:300px;">Fill out our Google Form to apply for general membership or an officer position. Takes less than 2 minutes.</div>
+      </div>
+      <a href="YOUR_GOOGLE_FORM_LINK_HERE" target="_blank" class="btn-primary" style="margin-top:0.5rem;">Open Google Form</a>
+      <div style="font-size:0.75rem; color:var(--cream); opacity:0.3; letter-spacing:0.06em;">Link will be updated when the form is live</div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<footer>
+  <div>
+    <div class="footer-logo">FDOA</div>
+    <div class="footer-text" style="margin-top:4px;">Future Dentists of America · Clements High School · Sugar Land, TX</div>
+  </div>
+  <div class="footer-text">© 2025 FDOA CHS Chapter</div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
